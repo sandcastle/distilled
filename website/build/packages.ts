@@ -195,6 +195,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
     "Developer tools",
     [
       "github",
+      "buildkite",
       "bitbucket",
       "jira",
       "forgejo",
@@ -288,6 +289,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   tencentcloud: "tencent qcloud cvm vpc tke lighthouse dnspod",
   cloudflare: "workers r2 kv d1",
   github: "git repos actions",
+  buildkite: "ci cd pipelines builds agents clusters queues secrets test engine registries",
   bitbucket: "git repos pull requests pipelines atlassian",
   jira: "issues projects jql agile atlassian",
   forgejo: "git gitea",

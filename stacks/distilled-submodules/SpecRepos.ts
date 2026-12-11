@@ -58,6 +58,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "boat-dev" },
   { package: "boxd" },
   { package: "browserbase" },
+  // REST API v2 Markdown docs + GraphQL SDL from buildkite/docs, plus Test Engine OpenAPI 3.1.
+  { package: "buildkite" },
   // celld publishes no API description: its models are hand-written in
   // spec-repos/celld/models/ and shipped by the mirror.
   { package: "celld" },

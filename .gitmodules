@@ -763,3 +763,8 @@ shallow = true
 	url = https://github.com/distilled-mirror/spec-mirror-grafana-cloud.git
 	ignore = dirty
 	shallow = true
+[submodule "packages/buildkite/specs/spec-mirror-buildkite"]
+	path = packages/buildkite/specs/spec-mirror-buildkite
+	url = https://github.com/distilled-mirror/spec-mirror-buildkite.git
+	ignore = dirty
+	shallow = true

@@ -68,6 +68,15 @@
       "path": "./packages/bluesky/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/buildkite/tsconfig.json"
+    },
+    {
+      "path": "./packages/buildkite/tsconfig.test.json"
+    },
+    {
+      "path": "./packages/buildkite/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/coinbase/tsconfig.json"
     },
     { "path": "./packages/coinbase/tsconfig.test.json" },
