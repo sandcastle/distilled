@@ -29,6 +29,8 @@ export interface CreateClusterMaintainerRequest {
   org_slug: string;
   cluster_id: string;
   team?: string | undefined;
+  /** The UUID of the user to assign as a cluster maintainer. */
+  user?: string | undefined;
 }
 export interface CreateClusterMaintainerResponseActor {
   id?: string | undefined;
@@ -74,6 +76,7 @@ export type ListClusterMaintainersResponseBodyList = Array<ListClusterMaintainer
 export type ListClusterMaintainersResponse = ListClusterMaintainersResponseBodyList;
 export interface RemoveClusterMaintainerRequest {
   org_slug: string;
+  cluster_id: string;
   id: string;
 }
 export interface RemoveClusterMaintainerResponse {}
@@ -163,6 +166,7 @@ function __c0(j: number): any {
           org_slug: S.String.pipe(T.Label()),
           cluster_id: S.String.pipe(T.Label()),
           team: S.optional(S.String),
+          user: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
@@ -260,11 +264,12 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           org_slug: S.String.pipe(T.Label()),
+          cluster_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
-            uri: "/v2/organizations/{org_slug}/clusters/{id}",
+            uri: "/v2/organizations/{org_slug}/clusters/{cluster_id}/maintainers/{id}",
             code: 200,
           }),
         ),

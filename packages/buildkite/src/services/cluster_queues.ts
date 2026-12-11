@@ -25,10 +25,10 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export interface CreateSelfHostedQueueRequestHostedAgents {
+export interface CreateQueueRequestHostedAgents {
   instanceShape?: string | undefined;
 }
-export interface CreateSelfHostedQueueRequest {
+export interface CreateQueueRequest {
   org_slug: string;
   cluster_id: string;
   /** Key for the queue. Example: "default" */
@@ -37,9 +37,9 @@ export interface CreateSelfHostedQueueRequest {
   description?: string | undefined;
   /** Set to true to enable short-lived, read-only GitHub App tokens for checkout. Requires a GitHub or GitHub Enterprise Server App connection with code access. Defaults to false . Applies only to self-hosted queues. See GitHub App token checkout . */
   use_github_app_token?: boolean | undefined;
-  hostedAgents?: CreateSelfHostedQueueRequestHostedAgents | undefined;
+  hostedAgents?: CreateQueueRequestHostedAgents | undefined;
 }
-export interface CreateSelfHostedQueueResponseCreatedBy {
+export interface CreateQueueResponseCreatedBy {
   id?: string | undefined;
   graphql_id?: string | undefined;
   name?: string | undefined;
@@ -47,24 +47,24 @@ export interface CreateSelfHostedQueueResponseCreatedBy {
   avatar_url?: string | undefined;
   created_at?: string | undefined;
 }
-export interface CreateSelfHostedQueueResponseHostedAgentsInstanceShape {
+export interface CreateQueueResponseHostedAgentsInstanceShape {
   machine_type?: string | undefined;
   architecture?: string | undefined;
   cpu?: number | undefined;
   memory?: number | undefined;
   name?: string | undefined;
 }
-export interface CreateSelfHostedQueueResponseHostedAgentsPlatformSettingsLinux {
+export interface CreateQueueResponseHostedAgentsPlatformSettingsLinux {
   agent_image_ref?: unknown | undefined;
 }
-export interface CreateSelfHostedQueueResponseHostedAgentsPlatformSettings {
-  linux?: CreateSelfHostedQueueResponseHostedAgentsPlatformSettingsLinux | undefined;
+export interface CreateQueueResponseHostedAgentsPlatformSettings {
+  linux?: CreateQueueResponseHostedAgentsPlatformSettingsLinux | undefined;
 }
-export interface CreateSelfHostedQueueResponseHostedAgents {
-  instance_shape?: CreateSelfHostedQueueResponseHostedAgentsInstanceShape | undefined;
-  platform_settings?: CreateSelfHostedQueueResponseHostedAgentsPlatformSettings | undefined;
+export interface CreateQueueResponseHostedAgents {
+  instance_shape?: CreateQueueResponseHostedAgentsInstanceShape | undefined;
+  platform_settings?: CreateQueueResponseHostedAgentsPlatformSettings | undefined;
 }
-export interface CreateSelfHostedQueueResponse {
+export interface CreateQueueResponse {
   id?: string | undefined;
   graphql_id?: string | undefined;
   key?: string | undefined;
@@ -74,13 +74,13 @@ export interface CreateSelfHostedQueueResponse {
   cluster_url?: string | undefined;
   retry_agent_affinity?: string | undefined;
   dispatch_paused?: boolean | undefined;
-  dispatch_paused_by?: boolean | null | undefined;
+  dispatch_paused_by?: unknown | undefined;
   dispatch_paused_at?: string | null | undefined;
   dispatch_paused_note?: string | null | undefined;
   created_at?: string | undefined;
-  created_by?: CreateSelfHostedQueueResponseCreatedBy | undefined;
+  created_by?: CreateQueueResponseCreatedBy | undefined;
   hosted?: boolean | undefined;
-  hosted_agents?: CreateSelfHostedQueueResponseHostedAgents | undefined;
+  hosted_agents?: CreateQueueResponseHostedAgents | undefined;
 }
 export interface DeleteQueueRequest {
   org_slug: string;
@@ -93,7 +93,7 @@ export interface GetQueueRequest {
   cluster_id: string;
   queue_id: string;
 }
-export type GetQueueResponseCreatedBy = CreateSelfHostedQueueResponseCreatedBy;
+export type GetQueueResponseCreatedBy = CreateQueueResponseCreatedBy;
 export interface GetQueueResponse {
   id?: string | undefined;
   graphql_id?: string | undefined;
@@ -104,11 +104,11 @@ export interface GetQueueResponse {
   cluster_url?: string | undefined;
   retry_agent_affinity?: string | undefined;
   dispatch_paused?: boolean | undefined;
-  dispatch_paused_by?: boolean | null | undefined;
+  dispatch_paused_by?: unknown | undefined;
   dispatch_paused_at?: string | null | undefined;
   dispatch_paused_note?: string | null | undefined;
   created_at?: string | undefined;
-  created_by?: CreateSelfHostedQueueResponseCreatedBy | undefined;
+  created_by?: CreateQueueResponseCreatedBy | undefined;
 }
 export interface ListQueueRecommendationsRequest {
   org_slug: string;
@@ -118,11 +118,10 @@ export interface ListQueueRecommendationsRequest {
   /** Number of results per page (default 30, max 100). */
   per_page?: number | undefined;
 }
-export type ListQueueRecommendationsResponseBodyItemHostedAgents =
-  CreateSelfHostedQueueRequestHostedAgents;
+export type ListQueueRecommendationsResponseBodyItemHostedAgents = CreateQueueRequestHostedAgents;
 export interface ListQueueRecommendationsResponseBodyItem {
   key?: string | undefined;
-  hostedAgents?: CreateSelfHostedQueueRequestHostedAgents | undefined;
+  hostedAgents?: CreateQueueRequestHostedAgents | undefined;
 }
 export type ListQueueRecommendationsResponseBodyList =
   Array<ListQueueRecommendationsResponseBodyItem>;
@@ -135,7 +134,7 @@ export interface ListQueuesRequest {
   /** Number of results per page (default 30, max 100). */
   per_page?: number | undefined;
 }
-export type ListQueuesResponseBodyItemCreatedBy = CreateSelfHostedQueueResponseCreatedBy;
+export type ListQueuesResponseBodyItemCreatedBy = CreateQueueResponseCreatedBy;
 export interface ListQueuesResponseBodyItem {
   id?: string | undefined;
   graphql_id?: string | undefined;
@@ -146,11 +145,11 @@ export interface ListQueuesResponseBodyItem {
   cluster_url?: string | undefined;
   retry_agent_affinity?: string | undefined;
   dispatch_paused?: boolean | undefined;
-  dispatch_paused_by?: boolean | null | undefined;
+  dispatch_paused_by?: unknown | undefined;
   dispatch_paused_at?: string | null | undefined;
   dispatch_paused_note?: string | null | undefined;
   created_at?: string | undefined;
-  created_by?: CreateSelfHostedQueueResponseCreatedBy | undefined;
+  created_by?: CreateQueueResponseCreatedBy | undefined;
 }
 export type ListQueuesResponseBodyList = Array<ListQueuesResponseBodyItem>;
 export type ListQueuesResponse = ListQueuesResponseBodyList;
@@ -162,8 +161,8 @@ export interface PauseQueueRequest {
   /** Note explaining why the queue is paused. The note will display on the queue page and any affected builds. Example: "Paused while we investigate a security issue" */
   note?: string | undefined;
 }
-export type PauseQueueResponseDispatchPausedBy = CreateSelfHostedQueueResponseCreatedBy;
-export type PauseQueueResponseCreatedBy = CreateSelfHostedQueueResponseCreatedBy;
+export type PauseQueueResponseDispatchPausedBy = CreateQueueResponseCreatedBy;
+export type PauseQueueResponseCreatedBy = CreateQueueResponseCreatedBy;
 export interface PauseQueueResponse {
   id?: string | undefined;
   graphql_id?: string | undefined;
@@ -173,18 +172,18 @@ export interface PauseQueueResponse {
   web_url?: string | undefined;
   cluster_url?: string | undefined;
   dispatch_paused?: boolean | undefined;
-  dispatch_paused_by?: CreateSelfHostedQueueResponseCreatedBy | undefined;
+  dispatch_paused_by?: CreateQueueResponseCreatedBy | undefined;
   dispatch_paused_at?: string | undefined;
   dispatch_paused_note?: string | undefined;
   created_at?: string | undefined;
-  created_by?: CreateSelfHostedQueueResponseCreatedBy | undefined;
+  created_by?: CreateQueueResponseCreatedBy | undefined;
 }
 export interface ResumePausedQueueRequest {
   org_slug: string;
   cluster_id: string;
   id: string;
 }
-export type ResumePausedQueueResponseCreatedBy = CreateSelfHostedQueueResponseCreatedBy;
+export type ResumePausedQueueResponseCreatedBy = CreateQueueResponseCreatedBy;
 export interface ResumePausedQueueResponse {
   id?: string | undefined;
   graphql_id?: string | undefined;
@@ -194,11 +193,11 @@ export interface ResumePausedQueueResponse {
   web_url?: string | undefined;
   cluster_url?: string | undefined;
   dispatch_paused?: boolean | undefined;
-  dispatch_paused_by?: boolean | null | undefined;
+  dispatch_paused_by?: unknown | undefined;
   dispatch_paused_at?: string | null | undefined;
   dispatch_paused_note?: string | null | undefined;
   created_at?: string | undefined;
-  created_by?: CreateSelfHostedQueueResponseCreatedBy | undefined;
+  created_by?: CreateQueueResponseCreatedBy | undefined;
 }
 /** Updates the instance shape for an existing Buildkite hosted queue , which in turn manages Buildkite hosted agents . Example: { "instanceShape": "LINUX_AMD64_2X4" } instanceShape (required when hostedAgents is specified): Describes the machine type, architecture, CPU, and RAM to provision for Buildkite hosted agent instances running jobs in this queue. It is only possible to change the size of the current instance shape assigned to this queue. It is not possible to change the current instance shape's machine type (for example, from macOS to Linux), or for a Linux machine, its architecture (from AMD64 to ARM64, or vice versa). Learn more about the instance shapes available for Linux , macOS , and Windows Buildkite hosted agents. agentImageRef (optional): A URL for a custom agent image to use for agents in this queue. The image must be publicly available or pushed to the internal container registry . To use an image that Buildkite builds for you, pass the image_ref value of an agent image . The value you set is returned as hosted_agents.platform_settings.linux.agent_image_ref . This property applies to Linux-based Buildkite hosted queues only. Changing it on a macOS queue fails with { "message": "Validation failed: Agent image ref cannot be configured for hosted mac queues" } . Also be aware that this property must be specified with instanceShape , even if you are not changing the instance shape. In such circumstances, specify instanceShape 's current value, since the queue takes whichever shape you submit. Omitting instanceShape fails with { "message": "Validation failed: Instance shape cannot be changed to " } , which ends without naming a shape. Example: { "instanceShape": "LINUX_AMD64_2X4", "agentImageRef": "my-custom-image:latest" } */
 export type UpdateQueueRequestHostedAgentsMap = { [key: string]: unknown | undefined };
@@ -213,7 +212,7 @@ export interface UpdateQueueRequest {
   /** Updates the instance shape for an existing Buildkite hosted queue , which in turn manages Buildkite hosted agents . Example: { "instanceShape": "LINUX_AMD64_2X4" } instanceShape (required when hostedAgents is specified): Describes the machine type, architecture, CPU, and RAM to provision for Buildkite hosted agent instances running jobs in this queue. It is only possible to change the size of the current instance shape assigned to this queue. It is not possible to change the current instance shape's machine type (for example, from macOS to Linux), or for a Linux machine, its architecture (from AMD64 to ARM64, or vice versa). Learn more about the instance shapes available for Linux , macOS , and Windows Buildkite hosted agents. agentImageRef (optional): A URL for a custom agent image to use for agents in this queue. The image must be publicly available or pushed to the internal container registry . To use an image that Buildkite builds for you, pass the image_ref value of an agent image . The value you set is returned as hosted_agents.platform_settings.linux.agent_image_ref . This property applies to Linux-based Buildkite hosted queues only. Changing it on a macOS queue fails with { "message": "Validation failed: Agent image ref cannot be configured for hosted mac queues" } . Also be aware that this property must be specified with instanceShape , even if you are not changing the instance shape. In such circumstances, specify instanceShape 's current value, since the queue takes whichever shape you submit. Omitting instanceShape fails with { "message": "Validation failed: Instance shape cannot be changed to " } , which ends without naming a shape. Example: { "instanceShape": "LINUX_AMD64_2X4", "agentImageRef": "my-custom-image:latest" } */
   hostedAgents?: UpdateQueueRequestHostedAgentsMap | undefined;
 }
-export type UpdateQueueResponseCreatedBy = CreateSelfHostedQueueResponseCreatedBy;
+export type UpdateQueueResponseCreatedBy = CreateQueueResponseCreatedBy;
 export interface UpdateQueueResponse {
   id?: string | undefined;
   graphql_id?: string | undefined;
@@ -223,28 +222,28 @@ export interface UpdateQueueResponse {
   web_url?: string | undefined;
   cluster_url?: string | undefined;
   dispatch_paused?: boolean | undefined;
-  dispatch_paused_by?: boolean | null | undefined;
+  dispatch_paused_by?: unknown | undefined;
   dispatch_paused_at?: string | null | undefined;
   dispatch_paused_note?: string | null | undefined;
   created_at?: string | undefined;
-  created_by?: CreateSelfHostedQueueResponseCreatedBy | undefined;
+  created_by?: CreateQueueResponseCreatedBy | undefined;
 }
-export type CreateSelfHostedQueueError = BuildkiteOpError;
+export type CreateQueueError = BuildkiteOpError;
 /** Create a self-hosted queue Required [request body properties](/docs/api#request-body-properties): */
-export const createSelfHostedQueue: API.OperationMethod<
-  CreateSelfHostedQueueRequest,
-  CreateSelfHostedQueueResponse,
-  CreateSelfHostedQueueError,
+export const createQueue: API.OperationMethod<
+  CreateQueueRequest,
+  CreateQueueResponse,
+  CreateQueueError,
   BuildkiteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateSelfHostedQueueRequest>,
-  output: __S(5, __c0, 5) as any as S.Schema<CreateSelfHostedQueueResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<CreateQueueRequest>,
+  output: __S(5, __c0, 5) as any as S.Schema<CreateQueueResponse>,
   errors: [],
   serviceErrors: BuildkiteServiceErrors,
   protocol: BuildkiteProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateSelfHostedQueue",
+  span: "CreateQueue",
 }));
 
 export type DeleteQueueError = BuildkiteOpError;
@@ -402,7 +401,7 @@ function __c0(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "CreateSelfHostedQueueRequest" });
+      ).annotate({ identifier: "CreateQueueRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -412,26 +411,26 @@ function __c0(j: number): any {
           memory: S.optional(S.Number),
           name: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CreateSelfHostedQueueResponseHostedAgentsInstanceShape" });
+      ).annotate({ identifier: "CreateQueueResponseHostedAgentsInstanceShape" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           agent_image_ref: S.optional(S.Unknown),
         }),
-      ).annotate({ identifier: "CreateSelfHostedQueueResponseHostedAgentsPlatformSettingsLinux" });
+      ).annotate({ identifier: "CreateQueueResponseHostedAgentsPlatformSettingsLinux" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           linux: S.optional(__S(2, __c0, 2)),
         }),
-      ).annotate({ identifier: "CreateSelfHostedQueueResponseHostedAgentsPlatformSettings" });
+      ).annotate({ identifier: "CreateQueueResponseHostedAgentsPlatformSettings" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           instance_shape: S.optional(__S(1, __c0, 1)),
           platform_settings: S.optional(__S(3, __c0, 3)),
         }),
-      ).annotate({ identifier: "CreateSelfHostedQueueResponseHostedAgents" });
+      ).annotate({ identifier: "CreateQueueResponseHostedAgents" });
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -444,7 +443,7 @@ function __c0(j: number): any {
           cluster_url: S.optional(S.String),
           retry_agent_affinity: S.optional(S.String),
           dispatch_paused: S.optional(S.Boolean),
-          dispatch_paused_by: S.optional(S.NullOr(S.Boolean)),
+          dispatch_paused_by: S.optional(S.Unknown),
           dispatch_paused_at: S.optional(S.NullOr(S.String)),
           dispatch_paused_note: S.optional(S.NullOr(S.String)),
           created_at: S.optional(S.String),
@@ -452,7 +451,7 @@ function __c0(j: number): any {
           hosted: S.optional(S.Boolean),
           hosted_agents: S.optional(__S(4, __c0, 4)),
         }),
-      ).annotate({ identifier: "CreateSelfHostedQueueResponse" });
+      ).annotate({ identifier: "CreateQueueResponse" });
   }
 }
 function __c1(j: number): any {
@@ -467,7 +466,7 @@ function __c1(j: number): any {
           avatar_url: S.optional(S.String),
           created_at: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CreateSelfHostedQueueResponseCreatedBy" });
+      ).annotate({ identifier: "CreateQueueResponseCreatedBy" });
   }
 }
 function __c2(j: number): any {
@@ -477,7 +476,7 @@ function __c2(j: number): any {
         S.Struct({
           instanceShape: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CreateSelfHostedQueueRequestHostedAgents" });
+      ).annotate({ identifier: "CreateQueueRequestHostedAgents" });
   }
 }
 function __c3(j: number): any {
@@ -532,7 +531,7 @@ function __c5(j: number): any {
           cluster_url: S.optional(S.String),
           retry_agent_affinity: S.optional(S.String),
           dispatch_paused: S.optional(S.Boolean),
-          dispatch_paused_by: S.optional(S.NullOr(S.Boolean)),
+          dispatch_paused_by: S.optional(S.Unknown),
           dispatch_paused_at: S.optional(S.NullOr(S.String)),
           dispatch_paused_note: S.optional(S.NullOr(S.String)),
           created_at: S.optional(S.String),
@@ -667,7 +666,7 @@ function __c10(j: number): any {
           web_url: S.optional(S.String),
           cluster_url: S.optional(S.String),
           dispatch_paused: S.optional(S.Boolean),
-          dispatch_paused_by: S.optional(S.NullOr(S.Boolean)),
+          dispatch_paused_by: S.optional(S.Unknown),
           dispatch_paused_at: S.optional(S.NullOr(S.String)),
           dispatch_paused_note: S.optional(S.NullOr(S.String)),
           created_at: S.optional(S.String),

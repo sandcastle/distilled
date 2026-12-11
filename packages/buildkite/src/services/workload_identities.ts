@@ -56,7 +56,7 @@ export interface CreateWorkloadIdentityRequest {
   /** Array of the scopes that an API access token gets when the token exchange request doesn't ask for any. Must be a subset of grantable_token_scopes . */
   default_token_scopes?: CreateWorkloadIdentityRequestDefaultTokenScopesList | undefined;
   /** Longest lifetime, in seconds, that an API access token can have, from 30 to 3,600. A token also expires when the OIDC token that it was exchanged for expires. Default: 3600 */
-  max_token_ttl_seconds?: unknown | undefined;
+  max_token_ttl_seconds?: number | undefined;
   /** Space-separated CIDR ranges that can use the API access tokens that the workload identity mints. Example: "192.0.2.0/24 198.51.100.12/32" */
   allowed_ip_addresses?: unknown | undefined;
   /** Space-separated CIDR ranges that can make token exchange requests for the workload identity. Example: "192.0.2.0/24" */
@@ -274,7 +274,7 @@ function __c0(j: number): any {
           oidc_claim_conditions: S.optional(S.String),
           grantable_token_scopes: __S(16, __c2, 0),
           default_token_scopes: S.optional(__S(16, __c2, 0)),
-          max_token_ttl_seconds: S.optional(S.Unknown),
+          max_token_ttl_seconds: S.optional(S.Number),
           allowed_ip_addresses: S.optional(S.Unknown),
           allowed_token_exchange_ip_addresses: S.optional(S.String),
           resource_grants: S.optional(__S(1, __c0, 1)),

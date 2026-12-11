@@ -146,21 +146,27 @@ const parseDocJson = (raw: string): unknown | undefined => {
 /** Infer a lenient OpenAPI 3.1 JSON schema from an example JSON value. */
 const inferSchema = (value: unknown, keyHint?: string): Record<string, any> => {
   if (value === null) {
-    // Null in an example means nullable; default to string|null unless name suggests otherwise.
+    // Null in an example means nullable; check specific suffixes before boolean prefixes.
+    if (keyHint && /_by$/i.test(keyHint)) {
+      return {};
+    }
     if (
       keyHint &&
-      /(?:_at|_url|_id|uuid|slug|name|email|note|description|color|emoji|policy|branch|commit|message|reason|token|key)$/i.test(
+      /(?:_at|_url|_id|_filter|uuid|slug|name|email|note|description|color|emoji|policy|branch|commit|message|reason|token|key)$/i.test(
         keyHint,
       )
     ) {
       return { type: ["string", "null"] };
     }
-    if (keyHint && /(?:_count|number|priority|size|exit_status|port|cpu|memory)$/i.test(keyHint)) {
+    if (
+      keyHint &&
+      /(?:_count|number|priority|size|exit_status|port|cpu|memory|timeout)$/i.test(keyHint)
+    ) {
       return { type: ["number", "null"] };
     }
     if (
       keyHint &&
-      /^(?:is_|has_|allow_|skip_|cancel_|enabled|public|default|blocked|hosted|dispatch_paused)/i.test(
+      /^(?:is_|has_|allow_|skip_|cancel_|enabled|public|default|blocked|hosted|dispatch_paused)$/i.test(
         keyHint,
       )
     ) {
@@ -294,6 +300,9 @@ const schemaFromRow = (name: string, desc: string): Record<string, any> => {
     /\bor\s+null\b|\bset(?:\s+it)?\s+to\s+null\b|\bnull\s+to\s+(?:remove|clear|unset|leave)\b/i.test(
       desc,
     );
+  const hasQuotedStringExample =
+    /example:\s*"[^"]+"/i.test(desc) && !/example:\s*"(?:true|false)"/i.test(desc);
+  const hasNumericExample = /example:\s*\d+(?:\.\d+)?(?:\s|$|[.,;)])/i.test(desc);
   let base: Record<string, any>;
   if (
     /\barray\b|\blist of\b|\bcomma-separated\b/i.test(desc) &&
@@ -305,9 +314,17 @@ const schemaFromRow = (name: string, desc: string): Record<string, any> => {
         ? { type: "object", additionalProperties: true }
         : { type: "string" },
     };
-  } else if (/\bboolean\b|\btrue\b.*\bfalse\b|\bwhether\b/i.test(lower)) {
+  } else if (
+    /\bboolean\b|\btrue\b.*\bfalse\b/i.test(lower) ||
+    (/\bwhether\b/i.test(lower) && !hasQuotedStringExample)
+  ) {
     base = { type: "boolean" };
-  } else if (/\binteger\b|\bnumber of\b|\bunix\b/i.test(lower) && !/\bstring\b/i.test(lower)) {
+  } else if (
+    (/\binteger\b|\bnumber of\b|\bunix\b|\bin minutes\b|\bin seconds\b/i.test(lower) ||
+      hasNumericExample) &&
+    !/\bstring\b/i.test(lower) &&
+    !hasQuotedStringExample
+  ) {
     base = { type: "integer" };
   } else if (
     /\bhash\b|\bobject\b|\bkey-value\b|\bmap of\b/i.test(lower) &&
@@ -743,6 +760,11 @@ const buildOperation = (
   };
 };
 
+const OPERATION_ID_OVERRIDES: Record<string, string> = {
+  "post /v2/organizations/{org_slug}/pipelines": "createPipeline",
+  "post /v2/organizations/{org_slug}/clusters/{cluster_id}/queues": "createQueue",
+};
+
 /** Parse every Buildkite REST Markdown page under `specsRoot` into per-service OpenAPI specs. */
 export const docsToOpenApi = (specsRoot: string): DocsToOpenApiResult => {
   const manifest = JSON.parse(
@@ -769,9 +791,47 @@ export const docsToOpenApi = (specsRoot: string): DocsToOpenApiResult => {
     const opIds = usedOpIds.get(slug)!;
 
     for (const section of sections) {
-      paths[section.path] ??= {};
-      const existing = paths[section.path]![section.method];
-      const built = buildOperation(section, existing);
+      // Fix known Buildkite doc curl typo: Remove a cluster maintainer omits `/maintainers/{id}`
+      let sectionPath = section.path;
+      let pathParams = section.pathParams;
+      if (
+        slug === "cluster_maintainers" &&
+        section.method === "delete" &&
+        sectionPath === "/v2/organizations/{org_slug}/clusters/{id}"
+      ) {
+        sectionPath = "/v2/organizations/{org_slug}/clusters/{cluster_id}/maintainers/{id}";
+        pathParams = ["org_slug", "cluster_id", "id"];
+      }
+      const fixedSection: ParsedSection =
+        sectionPath === section.path ? section : { ...section, path: sectionPath, pathParams };
+
+      paths[fixedSection.path] ??= {};
+      const existing = paths[fixedSection.path]![fixedSection.method];
+      const built = buildOperation(fixedSection, existing);
+      // Upstream doc fixups for merged/incomplete tables in buildkite/docs:
+      if (slug === "cluster_maintainers" && fixedSection.method === "post") {
+        const schema = built.requestBody?.content?.["application/json"]?.schema;
+        if (schema?.properties && !("user" in schema.properties)) {
+          schema.properties.user = {
+            type: "string",
+            description: "The UUID of the user to assign as a cluster maintainer.",
+          };
+        }
+      }
+      if (
+        slug === "pipelines" &&
+        fixedSection.method === "post" &&
+        fixedSection.path === "/v2/organizations/{org_slug}/pipelines"
+      ) {
+        const schema = built.requestBody?.content?.["application/json"]?.schema;
+        if (schema) {
+          schema.required = ["name", "repository"];
+        }
+      }
+      const overrideId = OPERATION_ID_OVERRIDES[`${fixedSection.method} ${fixedSection.path}`];
+      if (overrideId) {
+        built.operationId = overrideId;
+      }
       if (!existing) {
         let opId = built.operationId as string;
         if (opIds.has(opId)) {
@@ -782,7 +842,7 @@ export const docsToOpenApi = (specsRoot: string): DocsToOpenApiResult => {
         }
         opIds.add(opId);
       }
-      paths[section.path]![section.method] = built;
+      paths[fixedSection.path]![fixedSection.method] = built;
     }
   }
 

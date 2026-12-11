@@ -115,9 +115,9 @@ export interface CancelBuildResponsePipeline {
   repository?: string | undefined;
   provider?: CancelBuildResponsePipelineProvider | undefined;
   skip_queued_branch_builds?: boolean | undefined;
-  skip_queued_branch_builds_filter?: boolean | null | undefined;
+  skip_queued_branch_builds_filter?: string | null | undefined;
   cancel_running_branch_builds?: boolean | undefined;
-  cancel_running_branch_builds_filter?: boolean | null | undefined;
+  cancel_running_branch_builds_filter?: string | null | undefined;
   builds_url?: string | undefined;
   badge_url?: string | undefined;
   created_at?: string | undefined;
@@ -187,7 +187,7 @@ export interface CreateBuildRequest {
   /** For a pull request build, the base branch of the pull request. Example: "main" */
   pull_request_base_branch?: string | undefined;
   /** For a pull request build, the pull request number. Example: 42 */
-  pull_request_id?: string | undefined;
+  pull_request_id?: number | undefined;
   /** For a pull request build, a JSON array of labels assigned to the pull request. Example: ["bug", "ui"] */
   pull_request_labels?: CreateBuildRequestPullRequestLabelsList | undefined;
   /** For a pull request build, the git repository of the pull request. Example: "git://github.com/my-org/my-repo.git" */
@@ -266,9 +266,9 @@ export interface CreateBuildResponsePipeline {
   repository?: string | undefined;
   provider?: CreateBuildResponsePipelineProvider | undefined;
   skip_queued_branch_builds?: boolean | undefined;
-  skip_queued_branch_builds_filter?: boolean | null | undefined;
+  skip_queued_branch_builds_filter?: string | null | undefined;
   cancel_running_branch_builds?: boolean | undefined;
-  cancel_running_branch_builds_filter?: boolean | null | undefined;
+  cancel_running_branch_builds_filter?: string | null | undefined;
   builds_url?: string | undefined;
   badge_url?: string | undefined;
   created_at?: string | undefined;
@@ -531,9 +531,9 @@ export interface ListBuildsPipelineResponseBodyItemPipeline {
   default_branch?: string | undefined;
   provider?: ListBuildsPipelineResponseBodyItemPipelineProvider | undefined;
   skip_queued_branch_builds?: boolean | undefined;
-  skip_queued_branch_builds_filter?: boolean | null | undefined;
+  skip_queued_branch_builds_filter?: string | null | undefined;
   cancel_running_branch_builds?: boolean | undefined;
-  cancel_running_branch_builds_filter?: boolean | null | undefined;
+  cancel_running_branch_builds_filter?: string | null | undefined;
   builds_url?: string | undefined;
   badge_url?: string | undefined;
   created_at?: string | undefined;
@@ -941,9 +941,9 @@ function __c4(j: number): any {
           repository: S.optional(S.String),
           provider: S.optional(__S(32, __c4, 0)),
           skip_queued_branch_builds: S.optional(S.Boolean),
-          skip_queued_branch_builds_filter: S.optional(S.NullOr(S.Boolean)),
+          skip_queued_branch_builds_filter: S.optional(S.NullOr(S.String)),
           cancel_running_branch_builds: S.optional(S.Boolean),
-          cancel_running_branch_builds_filter: S.optional(S.NullOr(S.Boolean)),
+          cancel_running_branch_builds_filter: S.optional(S.NullOr(S.String)),
           builds_url: S.optional(S.String),
           badge_url: S.optional(S.String),
           created_at: S.optional(S.String),
@@ -1026,7 +1026,7 @@ function __c6(j: number): any {
           clean_checkout: S.optional(S.Boolean),
           ignore_pipeline_branch_filters: S.optional(S.String),
           pull_request_base_branch: S.optional(S.String),
-          pull_request_id: S.optional(S.String),
+          pull_request_id: S.optional(S.Number),
           pull_request_labels: S.optional(__S(16, __c2, 0)),
           pull_request_repository: S.optional(S.String),
         }).pipe(
@@ -1087,9 +1087,9 @@ function __c6(j: number): any {
           repository: S.optional(S.String),
           provider: S.optional(__S(64, __c8, 0)),
           skip_queued_branch_builds: S.optional(S.Boolean),
-          skip_queued_branch_builds_filter: S.optional(S.NullOr(S.Boolean)),
+          skip_queued_branch_builds_filter: S.optional(S.NullOr(S.String)),
           cancel_running_branch_builds: S.optional(S.Boolean),
-          cancel_running_branch_builds_filter: S.optional(S.NullOr(S.Boolean)),
+          cancel_running_branch_builds_filter: S.optional(S.NullOr(S.String)),
           builds_url: S.optional(S.String),
           badge_url: S.optional(S.String),
           created_at: S.optional(S.String),
@@ -1393,9 +1393,9 @@ function __c13(j: number): any {
           default_branch: S.optional(S.String),
           provider: S.optional(__S(64, __c8, 0)),
           skip_queued_branch_builds: S.optional(S.Boolean),
-          skip_queued_branch_builds_filter: S.optional(S.NullOr(S.Boolean)),
+          skip_queued_branch_builds_filter: S.optional(S.NullOr(S.String)),
           cancel_running_branch_builds: S.optional(S.Boolean),
-          cancel_running_branch_builds_filter: S.optional(S.NullOr(S.Boolean)),
+          cancel_running_branch_builds_filter: S.optional(S.NullOr(S.String)),
           builds_url: S.optional(S.String),
           badge_url: S.optional(S.String),
           created_at: S.optional(S.String),

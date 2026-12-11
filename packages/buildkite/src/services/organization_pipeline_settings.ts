@@ -77,12 +77,12 @@ export interface GetPipelineSettingsResponseHostedAgentsTerminalAccess {
 export interface GetPipelineSettingsResponsePublicPipelineCreation {
   enabled?: boolean | undefined;
   enabled_at?: string | null | undefined;
-  enabled_by?: boolean | null | undefined;
+  enabled_by?: unknown | undefined;
 }
 export interface GetPipelineSettingsResponseAdvancedQueueMetrics {
   enabled?: boolean | undefined;
   enabled_at?: string | null | undefined;
-  enabled_by?: boolean | null | undefined;
+  enabled_by?: unknown | undefined;
   disable_supported?: boolean | undefined;
 }
 export type GetPipelineSettingsResponseBuildExportsSupportedStrategiesList = Array<string>;
@@ -488,7 +488,7 @@ function __c9(j: number): any {
         S.Struct({
           enabled: S.optional(S.Boolean),
           enabled_at: S.optional(S.NullOr(S.String)),
-          enabled_by: S.optional(S.NullOr(S.Boolean)),
+          enabled_by: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "GetPipelineSettingsResponsePublicPipelineCreation" });
     case 1:
@@ -496,7 +496,7 @@ function __c9(j: number): any {
         S.Struct({
           enabled: S.optional(S.Boolean),
           enabled_at: S.optional(S.NullOr(S.String)),
-          enabled_by: S.optional(S.NullOr(S.Boolean)),
+          enabled_by: S.optional(S.Unknown),
           disable_supported: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetPipelineSettingsResponseAdvancedQueueMetrics" });

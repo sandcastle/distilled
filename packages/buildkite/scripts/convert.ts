@@ -117,7 +117,7 @@ const bracketMember = (wire: string): string =>
 for (const slug of [...docs.services.map((s) => s.slug), "test_engine"]) {
   const modelPath = path.join(outDir, `${slug}.json`);
   const model = readModel(modelPath) as { shapes: Record<string, any> };
-  for (const shape of Object.values<any>(model.shapes)) {
+  for (const [shapeId, shape] of Object.entries<any>(model.shapes)) {
     if (shape.type === "structure" && shape.members) {
       const renamed: Record<string, any> = {};
       for (const [member, def] of Object.entries<any>(shape.members)) {
@@ -126,6 +126,18 @@ for (const slug of [...docs.services.map((s) => s.slug), "test_engine"]) {
           typeof wire === "string" && (wire.includes("[") || wire.includes("-"))
             ? bracketMember(wire)
             : member.replace(/[^A-Za-z0-9_]/g, "_");
+        // Mark secret-value inputs sensitive so the SDK accepts Redacted<string>.
+        if (
+          slug === "cluster_secrets" &&
+          member === "value" &&
+          (shapeId.endsWith("#CreateSecretRequest") ||
+            shapeId.endsWith("#UpdateSecretValueRequest"))
+        ) {
+          def.traits = {
+            ...def.traits,
+            "smithy.api#sensitive": {},
+          };
+        }
         renamed[tsName in renamed ? member : tsName] = def;
       }
       shape.members = renamed;

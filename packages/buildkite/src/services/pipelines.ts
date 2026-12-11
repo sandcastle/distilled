@@ -37,21 +37,21 @@ export interface ArchivePipelineRequest {
 }
 export type ArchivePipelineResponseBodyMap = { [key: string]: unknown | undefined };
 export type ArchivePipelineResponse = ArchivePipelineResponseBodyMap;
-export type CreateYamlPipelineRequestProviderSettingsMap = { [key: string]: unknown | undefined };
-export type CreateYamlPipelineRequestTagsList = Array<string>;
-export type CreateYamlPipelineRequestTeamsList = Array<string>;
-export type CreateYamlPipelineRequestStepsItemEnvMap = { [key: string]: unknown | undefined };
-export type CreateYamlPipelineRequestStepsItemAgentQueryRulesList = Array<string>;
-export interface CreateYamlPipelineRequestStepsItem {
+export type CreatePipelineRequestProviderSettingsMap = { [key: string]: unknown | undefined };
+export type CreatePipelineRequestTagsList = Array<string>;
+export type CreatePipelineRequestTeamsList = Array<string>;
+export type CreatePipelineRequestStepsItemEnvMap = { [key: string]: unknown | undefined };
+export type CreatePipelineRequestStepsItemAgentQueryRulesList = Array<string>;
+export interface CreatePipelineRequestStepsItem {
   type?: string | undefined;
   name?: string | undefined;
   command?: string | undefined;
   artifact_paths?: string | undefined;
   label?: string | undefined;
   branch_configuration?: string | undefined;
-  env?: CreateYamlPipelineRequestStepsItemEnvMap | undefined;
+  env?: CreatePipelineRequestStepsItemEnvMap | undefined;
   timeout_in_minutes?: number | undefined;
-  agent_query_rules?: CreateYamlPipelineRequestStepsItemAgentQueryRulesList | undefined;
+  agent_query_rules?: CreatePipelineRequestStepsItemAgentQueryRulesList | undefined;
   trigger_project_slug?: string | undefined;
   trigger_commit?: string | undefined;
   trigger_branch?: string | undefined;
@@ -59,14 +59,14 @@ export interface CreateYamlPipelineRequestStepsItem {
   [key: string]: unknown;
 }
 /** An array of the build pipeline steps. Script: { "type": "script", "name": "Script", "command": "command.sh" } Wait for all previous steps to finish: { "type": "waiter" } Block pipeline (see the job unblock API ): { "type": "manual" } */
-export type CreateYamlPipelineRequestStepsList = Array<CreateYamlPipelineRequestStepsItem>;
+export type CreatePipelineRequestStepsList = Array<CreatePipelineRequestStepsItem>;
 /** The pipeline environment variables. Example: {"KEY":"value"} */
-export type CreateYamlPipelineRequestEnvMap = { [key: string]: unknown | undefined };
-export interface CreateYamlPipelineRequest {
+export type CreatePipelineRequestEnvMap = { [key: string]: unknown | undefined };
+export interface CreatePipelineRequest {
   org_slug: string;
-  name?: string | undefined;
+  name: string;
   /** The ID value of the cluster the pipeline will be associated with. Example: "018e5a22-d14c-7085-bb28-db0f83f43a1c" */
-  cluster_id: string;
+  cluster_id?: string | undefined;
   /** The repository URL. Example: "git@github.com:acme-inc/my-pipeline.git" */
   repository: string;
   /** The YAML pipeline that consists of the build pipeline steps. Must be non-empty. A missing or blank value returns a 422 error. Pipelines using a pipeline template for their steps do not need to supply this field. Example: "steps:\n - command: \"script/release.sh\"\n" */
@@ -86,36 +86,36 @@ export interface CreateYamlPipelineRequest {
   /** The name of the branch to prefill when new builds are created or triggered in Buildkite. It is also used to filter the builds and metrics shown on the Pipelines page. Example: "main" */
   default_branch?: string | undefined;
   /** The default timeout in minutes for all command steps in this pipeline. This can still be overridden in any command step. Example: 30 */
-  default_command_step_timeout?: string | undefined;
+  default_command_step_timeout?: number | undefined;
   /** The pipeline description. Example: ":package: A testing pipeline" */
   description?: string | undefined;
   /** An emoji to represent this pipeline. Example: "\:rocket\:" (will be rendered as "U+1F680") */
   emoji?: string | undefined;
   /** The maximum timeout in minutes for all command steps in this pipeline. Any command step without a timeout or with a timeout greater than this value will be capped at this limit. Example: 120 */
-  maximum_command_step_timeout?: string | undefined;
-  provider_settings?: CreateYamlPipelineRequestProviderSettingsMap | undefined;
+  maximum_command_step_timeout?: number | undefined;
+  provider_settings?: CreatePipelineRequestProviderSettingsMap | undefined;
   /** Skip intermediate builds. When a new build is created on a branch, any previous builds that haven't yet started on the same branch will be automatically marked as skipped. Example: true Default: false */
   skip_queued_branch_builds?: boolean | undefined;
   /** A branch filter pattern to limit which branches intermediate build skipping applies to. Example: "!main" Default: null */
   skip_queued_branch_builds_filter?: string | undefined;
   /** A custom identifier for the pipeline. If provided, this slug will be used as the pipeline's URL path instead of automatically converting the pipeline name. If the value is null , the pipeline name will be used to generate the slug. Example: "my-custom-pipeline-slug" */
   slug?: string | undefined;
-  tags?: CreateYamlPipelineRequestTagsList | undefined;
-  teams?: CreateYamlPipelineRequestTeamsList | undefined;
+  tags?: CreatePipelineRequestTagsList | undefined;
+  teams?: CreatePipelineRequestTeamsList | undefined;
   /** Whether the pipeline is visible to everyone, including users outside this organization. Example: "public" Default: "private" */
-  visibility?: boolean | undefined;
+  visibility?: string | undefined;
   /** An array of the build pipeline steps. Script: { "type": "script", "name": "Script", "command": "command.sh" } Wait for all previous steps to finish: { "type": "waiter" } Block pipeline (see the job unblock API ): { "type": "manual" } */
-  steps?: CreateYamlPipelineRequestStepsList | undefined;
+  steps?: CreatePipelineRequestStepsList | undefined;
   /** The pipeline environment variables. Example: {"KEY":"value"} */
-  env?: CreateYamlPipelineRequestEnvMap | undefined;
+  env?: CreatePipelineRequestEnvMap | undefined;
 }
-export type CreateYamlPipelineResponseProviderSettingsMap = { [key: string]: unknown | undefined };
-export interface CreateYamlPipelineResponseProvider {
+export type CreatePipelineResponseProviderSettingsMap = { [key: string]: unknown | undefined };
+export interface CreatePipelineResponseProvider {
   id?: string | undefined;
-  settings?: CreateYamlPipelineResponseProviderSettingsMap | undefined;
+  settings?: CreatePipelineResponseProviderSettingsMap | undefined;
   webhook_url?: string | undefined;
 }
-export interface CreateYamlPipelineResponseCreatedBy {
+export interface CreatePipelineResponseCreatedBy {
   id?: string | undefined;
   graphql_id?: string | undefined;
   name?: string | undefined;
@@ -123,23 +123,23 @@ export interface CreateYamlPipelineResponseCreatedBy {
   avatar_url?: string | undefined;
   created_at?: string | undefined;
 }
-export type CreateYamlPipelineResponseEnvMap = { [key: string]: unknown | undefined };
-export type CreateYamlPipelineResponseStepsItemEnvMap = { [key: string]: unknown | undefined };
-export type CreateYamlPipelineResponseStepsItemAgentQueryRulesList = Array<unknown>;
-export interface CreateYamlPipelineResponseStepsItem {
+export type CreatePipelineResponseEnvMap = { [key: string]: unknown | undefined };
+export type CreatePipelineResponseStepsItemEnvMap = { [key: string]: unknown | undefined };
+export type CreatePipelineResponseStepsItemAgentQueryRulesList = Array<unknown>;
+export interface CreatePipelineResponseStepsItem {
   type?: string | undefined;
   name?: string | undefined;
   command?: string | undefined;
   artifact_paths?: unknown | undefined;
   branch_configuration?: unknown | undefined;
-  env?: CreateYamlPipelineResponseStepsItemEnvMap | undefined;
+  env?: CreatePipelineResponseStepsItemEnvMap | undefined;
   timeout_in_minutes?: unknown | undefined;
-  agent_query_rules?: CreateYamlPipelineResponseStepsItemAgentQueryRulesList | undefined;
+  agent_query_rules?: CreatePipelineResponseStepsItemAgentQueryRulesList | undefined;
   concurrency?: unknown | undefined;
   parallelism?: unknown | undefined;
 }
-export type CreateYamlPipelineResponseStepsList = Array<CreateYamlPipelineResponseStepsItem>;
-export interface CreateYamlPipelineResponse {
+export type CreatePipelineResponseStepsList = Array<CreatePipelineResponseStepsItem>;
+export interface CreatePipelineResponse {
   id?: string | undefined;
   graphql_id?: string | undefined;
   url?: string | undefined;
@@ -153,17 +153,17 @@ export interface CreateYamlPipelineResponse {
   branch_configuration?: unknown | undefined;
   default_branch?: string | undefined;
   skip_queued_branch_builds?: boolean | undefined;
-  skip_queued_branch_builds_filter?: boolean | null | undefined;
+  skip_queued_branch_builds_filter?: string | null | undefined;
   cancel_running_branch_builds?: boolean | undefined;
-  cancel_running_branch_builds_filter?: boolean | null | undefined;
+  cancel_running_branch_builds_filter?: string | null | undefined;
   allow_rebuilds?: boolean | undefined;
-  provider?: CreateYamlPipelineResponseProvider | undefined;
+  provider?: CreatePipelineResponseProvider | undefined;
   builds_url?: string | undefined;
   badge_url?: string | undefined;
-  created_by?: CreateYamlPipelineResponseCreatedBy | undefined;
+  created_by?: CreatePipelineResponseCreatedBy | undefined;
   created_at?: string | undefined;
   archived_at?: string | null | undefined;
-  env?: CreateYamlPipelineResponseEnvMap | undefined;
+  env?: CreatePipelineResponseEnvMap | undefined;
   scheduled_builds_count?: number | undefined;
   running_builds_count?: number | undefined;
   scheduled_jobs_count?: number | undefined;
@@ -172,7 +172,7 @@ export interface CreateYamlPipelineResponse {
   visibility?: string | undefined;
   tags?: unknown | undefined;
   configuration?: string | undefined;
-  steps?: CreateYamlPipelineResponseStepsList | undefined;
+  steps?: CreatePipelineResponseStepsList | undefined;
 }
 export interface DeletePipelineRequest {
   org_slug: string;
@@ -232,7 +232,7 @@ export interface ListPipelinesResponseBodyItemProvider {
   webhook_url?: string | undefined;
   settings?: ListPipelinesResponseBodyItemProviderSettingsMap | undefined;
 }
-export type ListPipelinesResponseBodyItemCreatedBy = CreateYamlPipelineResponseCreatedBy;
+export type ListPipelinesResponseBodyItemCreatedBy = CreatePipelineResponseCreatedBy;
 export type ListPipelinesResponseBodyItemStepsItemEnvMap = { [key: string]: unknown | undefined };
 export type ListPipelinesResponseBodyItemStepsItemAgentQueryRulesList = Array<unknown>;
 export interface ListPipelinesResponseBodyItemStepsItem {
@@ -259,12 +259,12 @@ export interface ListPipelinesResponseBodyItem {
   default_branch?: string | undefined;
   provider?: ListPipelinesResponseBodyItemProvider | undefined;
   skip_queued_branch_builds?: boolean | undefined;
-  skip_queued_branch_builds_filter?: boolean | null | undefined;
+  skip_queued_branch_builds_filter?: string | null | undefined;
   cancel_running_branch_builds?: boolean | undefined;
-  cancel_running_branch_builds_filter?: boolean | null | undefined;
+  cancel_running_branch_builds_filter?: string | null | undefined;
   builds_url?: string | undefined;
   badge_url?: string | undefined;
-  created_by?: CreateYamlPipelineResponseCreatedBy | undefined;
+  created_by?: CreatePipelineResponseCreatedBy | undefined;
   created_at?: string | undefined;
   archived_at?: string | null | undefined;
   scheduled_builds_count?: number | undefined;
@@ -319,7 +319,7 @@ export interface UpdatePipelineRequest {
   /** The name of the branch to prefill when new builds are created or triggered in Buildkite. Example: "main" */
   default_branch?: string | undefined;
   /** The default timeout in minutes for all command steps in this pipeline. This can still be overridden in any command step. Example: 30 */
-  default_command_step_timeout?: string | undefined;
+  default_command_step_timeout?: number | undefined;
   /** The pipeline description. Example: "\:package\: A testing pipeline" */
   description?: string | undefined;
   /** Environment variables for the pipeline. This only applies to visual step pipelines. For pipelines with YAML steps, this endpoint ignores env . To set environment variables, get the current configuration for the pipeline, add or update the top-level env key, then PATCH the complete configuration back. Example: {"KEY":"value"} */
@@ -327,7 +327,7 @@ export interface UpdatePipelineRequest {
   /** An emoji to represent this pipeline. Example: "\:rocket\:" (will be rendered as "U+1F680") */
   emoji?: string | undefined;
   /** The maximum timeout in minutes for all command steps in this pipeline. Any command step without a timeout or with a timeout greater than this value will be capped at this limit. Example: 120 */
-  maximum_command_step_timeout?: string | undefined;
+  maximum_command_step_timeout?: number | undefined;
   /** The source provider settings. See the Provider Settings section for accepted properties. Example: { "publish_commit_status": true, "build_pull_request_forks": true } */
   provider_settings?: UpdatePipelineRequestProviderSettingsMap | undefined;
   /** Skip intermediate builds. When a new build is created on a branch, any previous builds that haven't yet started on the same branch will be automatically marked as skipped. Example: true Default: false */
@@ -339,7 +339,7 @@ export interface UpdatePipelineRequest {
   /** An array of team UUIDs to add this pipeline to. Allows you to specify the access level for the pipeline in a team. The available access level options are: read_only build_and_read manage_build_and_read You can find your team's UUID either using the GraphQL API , or on the Settings page for a team. This property is only available if your organization has enabled Teams. Once your organization enables Teams, only administrators can create pipelines without providing team UUIDs. Replaces deprecated team_uuids parameter. Example: */
   teams?: UpdatePipelineRequestTeamsList | undefined;
   /** Whether the pipeline is visible to everyone, including users outside this organization. Example: "public" Default: "private" */
-  visibility?: boolean | undefined;
+  visibility?: string | undefined;
 }
 export type UpdatePipelineResponseBodyMap = { [key: string]: unknown | undefined };
 export type UpdatePipelineResponse = UpdatePipelineResponseBodyMap;
@@ -379,22 +379,22 @@ export const archivePipeline: API.OperationMethod<
   span: "ArchivePipeline",
 }));
 
-export type CreateYamlPipelineError = BuildkiteOpError;
+export type CreatePipelineError = BuildkiteOpError;
 /** Create a YAML pipeline YAML pipelines are the recommended way to [manage your pipelines](/docs/pipelines/tutorials/pipeline-upgrade). To create a YAML pipeline using this endpoint, set the configuration key in your json request body to the YAML you want in your pipeline. */
-export const createYamlPipeline: API.OperationMethod<
-  CreateYamlPipelineRequest,
-  CreateYamlPipelineResponse,
-  CreateYamlPipelineError,
+export const createPipeline: API.OperationMethod<
+  CreatePipelineRequest,
+  CreatePipelineResponse,
+  CreatePipelineError,
   BuildkiteOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(42, __c5, 2) as any as S.Schema<CreateYamlPipelineRequest>,
-  output: __S(46, __c5, 6) as any as S.Schema<CreateYamlPipelineResponse>,
+  input: __S(42, __c5, 2) as any as S.Schema<CreatePipelineRequest>,
+  output: __S(46, __c5, 6) as any as S.Schema<CreatePipelineResponse>,
   errors: [],
   serviceErrors: BuildkiteServiceErrors,
   protocol: BuildkiteProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateYamlPipeline",
+  span: "CreatePipeline",
 }));
 
 export type DeletePipelineError = BuildkiteOpError;
@@ -614,17 +614,17 @@ function __c4(j: number): any {
           clone_mirror_url: S.optional(S.NullOr(S.String)),
           color: S.optional(S.String),
           default_branch: S.optional(S.String),
-          default_command_step_timeout: S.optional(S.String),
+          default_command_step_timeout: S.optional(S.Number),
           description: S.optional(S.String),
           env: S.optional(__S(8, __c1, 0)),
           emoji: S.optional(S.String),
-          maximum_command_step_timeout: S.optional(S.String),
+          maximum_command_step_timeout: S.optional(S.Number),
           provider_settings: S.optional(__S(8, __c1, 0)),
           skip_queued_branch_builds: S.optional(S.Boolean),
           skip_queued_branch_builds_filter: S.optional(S.String),
           steps: S.optional(__S(32, __c4, 0)),
           teams: S.optional(__S(48, __c6, 0)),
-          visibility: S.optional(S.Boolean),
+          visibility: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -657,15 +657,15 @@ function __c5(j: number): any {
           }),
           [S.Record(S.String, S.Unknown)],
         ),
-      ).annotate({ identifier: "CreateYamlPipelineRequestStepsItem" });
+      ).annotate({ identifier: "CreatePipelineRequestStepsItem" });
     case 1:
       return S.Array(__S(40, __c5, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           org_slug: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          cluster_id: S.String,
+          name: S.String,
+          cluster_id: S.optional(S.String),
           repository: S.String,
           configuration: S.optional(S.String),
           allow_rebuilds: S.optional(S.Boolean),
@@ -675,23 +675,23 @@ function __c5(j: number): any {
           clone_mirror_url: S.optional(S.String),
           color: S.optional(S.String),
           default_branch: S.optional(S.String),
-          default_command_step_timeout: S.optional(S.String),
+          default_command_step_timeout: S.optional(S.Number),
           description: S.optional(S.String),
           emoji: S.optional(S.String),
-          maximum_command_step_timeout: S.optional(S.String),
+          maximum_command_step_timeout: S.optional(S.Number),
           provider_settings: S.optional(__S(8, __c1, 0)),
           skip_queued_branch_builds: S.optional(S.Boolean),
           skip_queued_branch_builds_filter: S.optional(S.String),
           slug: S.optional(S.String),
           tags: S.optional(__S(48, __c6, 0)),
           teams: S.optional(__S(48, __c6, 0)),
-          visibility: S.optional(S.Boolean),
+          visibility: S.optional(S.String),
           steps: S.optional(__S(41, __c5, 1)),
           env: S.optional(__S(8, __c1, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/v2/organizations/{org_slug}/pipelines", code: 200 }),
         ),
-      ).annotate({ identifier: "CreateYamlPipelineRequest" });
+      ).annotate({ identifier: "CreatePipelineRequest" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -699,7 +699,7 @@ function __c5(j: number): any {
           settings: S.optional(__S(8, __c1, 0)),
           webhook_url: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CreateYamlPipelineResponseProvider" });
+      ).annotate({ identifier: "CreatePipelineResponseProvider" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -714,7 +714,7 @@ function __c5(j: number): any {
           concurrency: S.optional(S.Unknown),
           parallelism: S.optional(S.Unknown),
         }),
-      ).annotate({ identifier: "CreateYamlPipelineResponseStepsItem" });
+      ).annotate({ identifier: "CreatePipelineResponseStepsItem" });
     case 5:
       return S.Array(__S(44, __c5, 4));
     case 6:
@@ -733,9 +733,9 @@ function __c5(j: number): any {
           branch_configuration: S.optional(S.Unknown),
           default_branch: S.optional(S.String),
           skip_queued_branch_builds: S.optional(S.Boolean),
-          skip_queued_branch_builds_filter: S.optional(S.NullOr(S.Boolean)),
+          skip_queued_branch_builds_filter: S.optional(S.NullOr(S.String)),
           cancel_running_branch_builds: S.optional(S.Boolean),
-          cancel_running_branch_builds_filter: S.optional(S.NullOr(S.Boolean)),
+          cancel_running_branch_builds_filter: S.optional(S.NullOr(S.String)),
           allow_rebuilds: S.optional(S.Boolean),
           provider: S.optional(__S(43, __c5, 3)),
           builds_url: S.optional(S.String),
@@ -754,7 +754,7 @@ function __c5(j: number): any {
           configuration: S.optional(S.String),
           steps: S.optional(__S(45, __c5, 5)),
         }),
-      ).annotate({ identifier: "CreateYamlPipelineResponse" });
+      ).annotate({ identifier: "CreatePipelineResponse" });
   }
 }
 function __c6(j: number): any {
@@ -775,7 +775,7 @@ function __c7(j: number): any {
           avatar_url: S.optional(S.String),
           created_at: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CreateYamlPipelineResponseCreatedBy" });
+      ).annotate({ identifier: "CreatePipelineResponseCreatedBy" });
     case 1:
       return S.Array(S.Unknown);
   }
@@ -939,9 +939,9 @@ function __c14(j: number): any {
           default_branch: S.optional(S.String),
           provider: S.optional(__S(113, __c14, 1)),
           skip_queued_branch_builds: S.optional(S.Boolean),
-          skip_queued_branch_builds_filter: S.optional(S.NullOr(S.Boolean)),
+          skip_queued_branch_builds_filter: S.optional(S.NullOr(S.String)),
           cancel_running_branch_builds: S.optional(S.Boolean),
-          cancel_running_branch_builds_filter: S.optional(S.NullOr(S.Boolean)),
+          cancel_running_branch_builds_filter: S.optional(S.NullOr(S.String)),
           builds_url: S.optional(S.String),
           badge_url: S.optional(S.String),
           created_by: S.optional(__S(56, __c7, 0)),

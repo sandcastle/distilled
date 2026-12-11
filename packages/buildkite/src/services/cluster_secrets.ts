@@ -152,7 +152,7 @@ export interface UpdateSecretValueRequest {
   cluster_id: string;
   id: string;
   /** The new secret value to encrypt and store. Must be less than 8 kilobytes. Cannot be blank. Example: "new-secret-value" */
-  value: string;
+  value: string | Redacted.Redacted<string>;
 }
 export type UpdateSecretValueResponseCreatedBy = CreateSecretResponseCreatedBy;
 export type UpdateSecretValueResponseUpdatedBy = CreateSecretResponseCreatedBy;
@@ -462,7 +462,7 @@ function __c8(j: number): any {
           org_slug: S.String.pipe(T.Label()),
           cluster_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          value: S.String,
+          value: S.String.pipe(T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "PUT",
